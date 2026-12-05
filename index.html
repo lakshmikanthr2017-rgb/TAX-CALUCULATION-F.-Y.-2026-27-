@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karnataka Govt Salary & Form 16 Tax Calculator - FY 2026-27</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        @keyframes digitalBoardGlow {
+            0% { color: #2563eb; text-shadow: 0 0 2px rgba(37,99,235,0.6); opacity: 1; }
+            25% { color: #dc2626; text-shadow: 0 0 4px rgba(220,38,38,0.8); opacity: 0.4; }
+            50% { color: #059669; text-shadow: 0 0 2px rgba(5,150,105,0.6); opacity: 1; }
+            75% { color: #d97706; text-shadow: 0 0 4px rgba(217,119,6,0.8); opacity: 0.4; }
+            100% { color: #9333ea; text-shadow: 0 0 2px rgba(147,51,234,0.6); opacity: 1; }
+        }
+        .blinking-footer {
+            animation: digitalBoardGlow 1.8s infinite ease-in-out;
+        }
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 5mm;
+            }
+            body { 
+                font-size: 7.5px; 
+                background: white;
+                margin: 0;
+                padding: 0;
+                -webkit-print-color-adjust: exact;
+                height: 100vh;
+            }
+            .no-print, #paymentLoginOverlay { display: none !important; }
+            .print-container {
+                width: 100% !important;
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+            }
+            table { font-size: 7px; width: 100%; border-collapse: collapse; }
+            th, td { border: 1px solid #334155 !important; padding: 2.5px 1px !important; text-align: center; font-weight: bold !important; }
+            input, select { border: none !important; background: transparent !important; text-align: center; font-size: 7px; font-weight: bold !important; padding: 0; height: auto; }
+        }
+        table input, table select {
+            width: 100%;
+            background: transparent;
+            text-align: center;
+            border: 1px solid transparent;
+            outline: none;
+            font-weight: bold;
+        }
+        table input:focus, table select:focus {
+            background-color: #eff6ff;
+            border-color: #3b82f6;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-900 p-1">
+
+    <!-- Payment + WhatsApp + Access Code / OTP Login Modal -->
+    <div id="paymentLoginOverlay" class="fixed inset-0 z-50 bg-slate-900/75 flex items-center justify-center p-2.5 overflow-y-auto">
+        <div class="bg-white w-full max-w-md rounded-lg shadow-2xl border border-slate-300 p-3.5 text-xs my-auto">
+            <div class="text-center border-b pb-2 mb-2.5">
+                <div class="font-bold text-blue-900 uppercase text-xs">Pay ₹20 & Login to Tax Calculator</div>
+                <div class="text-[10.5px] text-slate-600 font-semibold mt-0.5">
+                    Payee: <span class="text-slate-900 font-bold">Lakshmi Kanth</span> | UPI ID: <span class="text-slate-900 font-bold">lakshmikanthr2017@oksbi</span> | Fee: <span class="text-emerald-700 font-bold">₹20</span>
+                </div>
+            </div>
+
+            <!-- Auto-Generated QR Code & Copy UPI / WhatsApp Actions -->
+            <div class="bg-slate-50 border border-slate-200 rounded p-2.5 mb-2.5 text-center">
+                <div id="autoQrBox" class="inline-block bg-white p-2 rounded border shadow-sm mx-auto mb-1.5"></div>
+                <div class="text-[11px] font-bold text-slate-800 mb-1.5 select-all">UPI ID: lakshmikanthr2017@oksbi</div>
+                <div class="grid grid-cols-2 gap-1.5">
+                    <button type="button" onclick="copyUpiId()"
+                            class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-1.5 px-2 rounded shadow text-[11px]">
+                        Copy UPI ID
+                    </button>
+                    <button type="button" onclick="sendProofOnWhatsApp()"
+                            class="bg-green-700 hover:bg-green-800 text-white font-bold py-1.5 px-2 rounded shadow text-[11px]">
+                        Send UTR on WhatsApp
+                    </button>
+                </div>
+                <div class="text-[10px] text-slate-600 font-semibold mt-1.5 leading-snug">
+                    1. GPay / PhonePe ತೆರೆದು QR ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಅಥವಾ UPI ID ಕಾಪಿ ಮಾಡಿ <b>₹20</b> ಪಾವತಿಸಿ.<br>
+                    2. UTR / ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಅನ್ನು WhatsApp (<b>9844444871</b>) ಗೆ ಕಳುಹಿಸಿ Access Code ಪಡೆಯಿರಿ.
+                </div>
+            </div>
+
+            <!-- Mobile + Access Code + OTP Step -->
+            <div class="space-y-2">
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block font-bold text-slate-700 text-[10.5px] mb-0.5">Your Mobile No:</label>
+                        <input type="tel" id="loginMobile" maxlength="10" placeholder="10-digit mobile"
+                               class="w-full border border-slate-300 rounded p-1.5 font-bold text-xs focus:outline-blue-600">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 text-[10.5px] mb-0.5">Access Code:</label>
+                        <input type="text" id="loginAccessCode" placeholder="Enter code"
+                               class="w-full border border-slate-300 rounded p-1.5 font-bold text-xs focus:outline-blue-600">
+                    </div>
+                </div>
+
+                <button type="button" onclick="generateSessionOtp()"
+                        class="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-1.5 px-3 rounded shadow text-xs">
+                    Verify Code & Generate 6-Digit OTP
+                </button>
+
+                <div id="otpPanel" class="hidden space-y-2 pt-2 border-t">
+                    <div class="bg-blue-50 border border-blue-200 rounded p-1.5 text-center">
+                        <span class="text-[10px] font-bold text-slate-600">Generated OTP: </span>
+                        <span id="otpCodeText" class="text-base font-extrabold tracking-widest text-blue-900">------</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="text" id="otpInputField" maxlength="6" placeholder="Enter 6-digit OTP"
+                               class="w-1/2 border border-slate-300 rounded p-1.5 text-center tracking-widest font-bold text-xs focus:outline-blue-600">
+                        <button type="button" onclick="completeLogin()"
+                                class="w-1/2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-1.5 px-2 rounded shadow text-xs">
+                            Login to Calculator
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="loginMsg" class="mt-2 text-center font-bold text-red-600 text-[11px]"></div>
+
+            <div class="mt-2.5 pt-1.5 border-t text-center text-[9px] font-bold blinking-footer">
+                DESIGNED BY :LAKSHMIKANTH R (Mob:9844444871) COOPERATION :VENKATARAMANAIAH PRESIDENT KSTPA C N HALLI TALUK
+            </div>
+        </div>
+    </div>
+
+    <div class="print-container max-w-[1200px] mx-auto bg-white shadow-lg rounded p-2.5 my-0">
+        
+        <!-- Header Info -->
+        <div class="text-center border-b-2 border-blue-900 pb-1.5 mb-1.5">
+            <h2 class="text-[11px] font-bold text-slate-800 uppercase">Govt of Karnataka - Details Of Salary And Deductions for F.Y. 2026-27 (A.Y. 2027-28)</h2>
+        </div>
+
+        <!-- Employee Info Metadata Fields (KGID & Name locked to logged-in mobile after first save) -->
+        <div class="grid grid-cols-3 md:grid-cols-6 gap-1.5 mb-2 bg-slate-50 p-2 rounded border border-slate-200 text-[8.5px]">
+            <div>
+                <label class="block font-bold text-slate-600 uppercase text-[7.5px]">Name:</label>
+                <input type="text" id="empName" placeholder="Name" onchange="lockIdentityIfNeeded()" class="w-full border rounded p-1 bg-white font-bold text-[8.5px]">
+            </div>
+            <div>
+                <label class="block font-bold text-slate-600 uppercase text-[7.5px]">Designation:</label>
+                <input type="text" id="designation" placeholder="Designation" class="w-full border rounded p-1 bg-white font-bold text-[8.5px]">
+            </div>
+            <div>
+                <label class="block font-bold text-slate-600 uppercase text-[7.5px]">KGID No:</label>
+                <input type="text" id="kgidNo" placeholder="KGID" onchange="lockIdentityIfNeeded()" class="w-full border rounded p-1 bg-white font-bold text-[8.5px]">
+            </div>
+            <div>
+                <label class="block font-bold text-slate-600 uppercase text-[7.5px]">PAN No:</label>
+                <input type="text" id="panNo" placeholder="PAN" class="w-full border rounded p-1 bg-white font-bold text-[8.5px]">
+            </div>
+            <div>
+                <label class="block font-bold text-slate-600 uppercase text-[7.5px]">School / Office Name:</label>
+                <input type="text" id="schoolName" placeholder="School / Office Name" class="w-full border rounded p-1 bg-white font-bold text-[8.5px]">
+            </div>
+            <div>
+                <label class="block font-bold text-slate-600 uppercase text-[7.5px]">HRA Slab:</label>
+                <select id="hraSlab" onchange="calculateAll()" class="w-full border rounded p-1 bg-white font-bold text-[8.5px]">
+                    <option value="0.075">Category C (7.5%)</option>
+                    <option value="0.15">Category B (15%)</option>
+                    <option value="0.20">Category A (20%)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Quick Data Entry Panel (No-Print) -->
+        <div class="bg-blue-50 border border-blue-200 rounded p-2 mb-2 no-print text-xs">
+            <h3 class="font-bold text-blue-900 mb-1 uppercase text-[9px]">Quick Data Entry Panel</h3>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
+                <div>
+                    <label class="block font-bold text-slate-700 text-[8px]">Select Month / Period:</label>
+                    <select id="entryMonth" class="w-full border rounded p-1 bg-white font-bold text-[9px]">
+                        <option value="Mar">Mar (Fills Mar to Feb)</option>
+                        <option value="Apr">Apr</option>
+                        <option value="May">May</option>
+                        <option value="Jun">Jun</option>
+                        <option value="Jul">Jul</option>
+                        <option value="Aug">Aug</option>
+                        <option value="Sep">Sep</option>
+                        <option value="Oct">Oct</option>
+                        <option value="Nov">Nov</option>
+                        <option value="Dec">Dec</option>
+                        <option value="Jan">Jan</option>
+                        <option value="Feb">Feb</option>
+                        <option value="El">El</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 text-[8px]">Select Column:</label>
+                    <select id="entryColumn" class="w-full border rounded p-1 bg-white font-bold text-[9px]">
+                        <option value="pay">pay (Basic)</option>
+                        <option value="ppsfn">PPSFN</option>
+                        <option value="others">others</option>
+                        <option value="kass">KASS</option>
+                        <option value="it_tax">IT TAX (Respective Month Only)</option>
+                        <option value="gis">GIS</option>
+                        <option value="pt">PT</option>
+                        <option value="lic">L I C</option>
+                        <option value="kgid">KGID</option>
+                        <option value="gpf">GPF</option>
+                        <option value="nps">NPS</option>
+                        <option value="gpf_loan">GPF LOAN</option>
+                        <option value="kgid_loan">KGID LOAN</option>
+                        <option value="fa">FA (Festival Advance)</option>
+                        <option value="local_rec">LOCAL RECOVERIES</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 text-[8px]">Enter Amount (₹):</label>
+                    <input type="number" id="entryAmount" placeholder="Amount" class="w-full border rounded p-1 bg-white font-bold text-[9px]">
+                </div>
+                <div class="flex items-end gap-2">
+                    <button onclick="applyQuickEntry()" class="w-2/3 bg-blue-700 hover:bg-blue-800 text-white font-bold py-1 px-2 rounded shadow text-[9px]">
+                        Add / Update
+                    </button>
+                    <button onclick="clearAllData()" class="w-1/3 bg-red-600 hover:bg-red-700 text-white font-bold py-1 px-2 rounded shadow text-[9px]">
+                        Clear
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Monthly Salary & Deduction Table -->
+        <div class="overflow-x-auto mb-2">
+            <table id="salaryTable" class="min-w-full border border-slate-300 text-[7.5px]">
+                <thead>
+                    <tr class="bg-blue-900 text-white">
+                        <th class="border p-1.5">Period</th>
+                        <th class="border p-1.5">pay</th>
+                        <th class="border p-1.5">D A</th>
+                        <th class="border p-1.5">HRA</th>
+                        <th class="border p-1.5">PPSFN</th>
+                        <th class="border p-1.5">OTHERS</th>
+                        <th class="border p-1.5 bg-blue-800">TOTAL</th>
+                        <th class="border p-1.5">IT TAX</th>
+                        <th class="border p-1.5">GIS</th>
+                        <th class="border p-1.5">PT</th>
+                        <th class="border p-1.5">L I C</th>
+                        <th class="border p-1.5">KGID</th>
+                        <th class="border p-1.5">GPF</th>
+                        <th class="border p-1.5">KASS</th>
+                        <th class="border p-1.5">NPS</th>
+                        <th class="border p-1.5">GPF LOAN</th>
+                        <th class="border p-1.5">KGID LOAN</th>
+                        <th class="border p-1.5">FA</th>
+                        <th class="border p-1.5">LOCAL RECOVERIES</th>
+                        <th class="border p-1.5 bg-red-900">TOTAL DED</th>
+                        <th class="border p-1.5 bg-emerald-900">NET SAL</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Populated dynamically -->
+                </tbody>
+                <tfoot>
+                    <tr id="totalRow" class="bg-slate-200 font-bold">
+                        <td class="border p-1.5 text-center">TOT</td>
+                        <td class="border p-1.5"><input type="text" id="tot_pay" readonly class="font-bold"></td>
+                        <td class="border p-1.5"><input type="text" id="tot_da" readonly class="font-bold"></td>
+                        <td class="border p-1.5"><input type="text" id="tot_hra" readonly class="font-bold"></td>
+                        <td class="border p-1.5"><input type="text" id="tot_ppsfn" readonly class="font-bold"></td>
+                        <td class="border p-1.5"><input type="text" id="tot_others" readonly class="font-bold"></td>
+                        <td class="border p-1.5"><input type="text" id="tot_total" readonly class="font-bold"></td>
+                        <td class="border p-1.5"><input type="text" id="tot_it" readonly class="font-bold"></td>
+                        <td class="border p-1.5"><input type="text" id="tot_gis" readonly class="font-bold"></td>
+                        <td class="border p-1.5"><input type="text" id="tot_pt" readonly class="font-bold"></td>
+                        <td class="border p-1.5"><input type="text" id="tot_lic" readonly class="font-bold"></td>
+                        <td class="border p-1.5"><input type="text" id="tot_kgid" readonly class="font-bold"></td>
+                        <td class="border p-1.5"><input type="text" id="tot_gpf" readonly class="font-bold"></td>
+                        <td class="border p-1.5"><input type="text" id="tot_kass" readonly class="font-bold"></td>
+                        <td class="border p-1.5"><input type="text" id="tot_nps" readonly class="font-bold"></td>
+                        <td class="border p-1.5"><input type="text" id="tot_gpf_loan" readonly class="font-bold"></td>
+                        <td class="border p-1.5"><input type="text" id="tot_kgid_loan" readonly class="font-bold"></td>
+                        <td class="border p-1.5"><input type="text" id="tot_fa" readonly class="font-bold"></td>
+                        <td class="border p-1.5"><input type="text" id="tot_local" readonly class="font-bold"></td>
+                        <td class="border p-1.5"><input type="text" id="tot_ded" readonly class="font-bold"></td>
+                        <td class="border p-1.5"><input type="text" id="tot_net" readonly class="font-bold"></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <!-- FORM NO 16 & Tax Calculation Section -->
+        <div class="bg-slate-50 border border-slate-300 rounded p-2 text-[8px] mb-2">
+            <h3 class="font-bold text-[9.5px] mb-1.5 text-blue-900 border-b pb-1 uppercase text-center">FORM NO 16 & TAX COMPUTATION</h3>
+            
+            <div class="grid grid-cols-3 gap-1.5 font-bold bg-blue-100 p-1.5 rounded mb-1.5 text-[8px]">
+                <div>PARTICULARS</div>
+                <div class="text-center">OLD REGIME</div>
+                <div class="text-center">NEW REGIME</div>
+            </div>
+
+            <div class="space-y-1.5 text-[8px]">
+                <!-- 1 -->
+                <div class="grid grid-cols-3 gap-1.5 border-b py-0.5">
+                    <div>1. Gross Total Salary:</div>
+                    <div class="text-center font-bold" id="f16_gross_old">₹ 0</div>
+                    <div class="text-center font-bold" id="f16_gross_new">₹ 0</div>
+                </div>
+                <!-- 2 -->
+                <div class="grid grid-cols-3 gap-1.5 border-b py-0.5 items-center">
+                    <div>2. Other Income From FD Interest Rd Interest etc,.</div>
+                    <div class="text-center"><input type="number" id="f16_other_old" value="0" oninput="calculateAll()" class="border rounded p-1 bg-white w-20 font-bold text-[8px]"></div>
+                    <div class="text-center"><input type="number" id="f16_other_new" value="0" oninput="calculateAll()" class="border rounded p-1 bg-white w-20 font-bold text-[8px]"></div>
+                </div>
+                <!-- 3 -->
+                <div class="grid grid-cols-3 gap-1.5 border-b py-0.5">
+                    <div>3. Standard Deduction U/S 16 (Old: 50k | New: 75k)</div>
+                    <div class="text-center">₹ 50000</div>
+                    <div class="text-center">₹ 75000</div>
+                </div>
+                <!-- 4 -->
+                <div class="grid grid-cols-3 gap-1.5 border-b py-0.5">
+                    <div>4. Deduction HRA U/S 10 (13A) (Actual Hra Received)</div>
+                    <div class="text-center font-semibold text-blue-800" id="f16_hra_ded">₹ 0</div>
+                    <div class="text-center">₹ 0</div>
+                </div>
+                <!-- 5 -->
+                <div class="grid grid-cols-3 gap-1.5 border-b py-0.5">
+                    <div>5. Deduction Profession Tax U/S 16(iii)</div>
+                    <div class="text-center font-bold" id="f16_pt_old">₹ 0</div>
+                    <div class="text-center">₹ 0</div>
+                </div>
+                <!-- 6 -->
+                <div class="grid grid-cols-3 gap-1.5 border-b py-0.5 items-center">
+                    <div>6. House Property Interest U/S 24 up to 2,00,000</div>
+                    <div class="text-center"><input type="number" id="f16_hp_interest" value="0" oninput="calculateAll()" class="border rounded p-1 bg-white w-20 font-bold text-[8px]"></div>
+                    <div class="text-center">N/A</div>
+                </div>
+                <!-- 7 -->
+                <div class="grid grid-cols-3 gap-1.5 border-b py-0.5 font-bold bg-amber-50">
+                    <div>7. Income Chargeable Under Head Salaries</div>
+                    <div class="text-center" id="f16_chargeable_old">₹ 0</div>
+                    <div class="text-center" id="f16_chargeable_new">₹ 0</div>
+                </div>
+                <!-- 8 -->
+                <div class="grid grid-cols-3 gap-1.5 border-b py-0.5">
+                    <div>8. U/S 8CCD NPS Contribution Deduction</div>
+                    <div class="text-center">₹ 0</div>
+                    <div class="text-center">₹ 0</div>
+                </div>
+                <!-- 9 -->
+                <div class="grid grid-cols-3 gap-1.5 border-b py-0.5 items-center">
+                    <div>9. U/S 80U Disability (Select Yes for ₹75,000 deduction)</div>
+                    <div class="text-center">
+                        <select id="f16_disability_select" onchange="calculateAll()" class="border rounded p-1 bg-white font-bold text-[8px]">
+                            <option value="no">No (₹0)</option>
+                            <option value="yes">Yes (₹75,000)</option>
+                        </select>
+                    </div>
+                    <div class="text-center">N/A</div>
+                </div>
+                <!-- 10 -->
+                <div class="grid grid-cols-3 gap-1.5 border-b py-0.5 items-center">
+                    <div>10. U/S 80E Higher Education Loan Interest</div>
+                    <div class="text-center"><input type="number" id="f16_edu_loan" value="0" oninput="calculateAll()" class="border rounded p-1 bg-white w-20 font-bold text-[8px]"></div>
+                    <div class="text-center">N/A</div>
+                </div>
+                <!-- 11 -->
+                <div class="grid grid-cols-3 gap-1.5 border-b py-0.5 items-center">
+                    <div>11. U/S 80G Donation</div>
+                    <div class="text-center"><input type="number" id="f16_donation" value="0" oninput="calculateAll()" class="border rounded p-1 bg-white w-20 font-bold text-[8px]"></div>
+                    <div class="text-center">N/A</div>
+                </div>
+                <!-- 12 -->
+                <div class="grid grid-cols-3 gap-1.5 border-b py-0.5">
+                    <div>12. Deduction U/S 80C (PPSFN + GIS + LIC + KGID + GPF + NPS capped @ 1,50,000)</div>
+                    <div class="text-center font-bold" id="f16_80c">₹ 0</div>
+                    <div class="text-center">N/A</div>
+                </div>
+                <!-- 13 -->
+                <div class="grid grid-cols-3 gap-1.5 border-b py-0.5 items-center">
+                    <div>13. U/S 80D Health Insurance</div>
+                    <div class="text-center"><input type="number" id="f16_health_ins" value="0" oninput="calculateAll()" class="border rounded p-1 bg-white w-20 font-bold text-[8px]"></div>
+                    <div class="text-center">N/A</div>
+                </div>
+
+                <!-- TAX CALCULATION -->
+                <div class="font-bold bg-blue-900 text-white p-1 rounded mt-1.5 uppercase text-center text-[9px]">TAX CALCULATION</div>
+
+                <!-- 14 -->
+                <div class="grid grid-cols-3 gap-1.5 border-b py-0.5 font-bold bg-amber-100">
+                    <div>14. TOTAL TAXABLE INCOME After Deductions</div>
+                    <div class="text-center" id="f16_taxable_old">₹ 0</div>
+                    <div class="text-center" id="f16_taxable_new">₹ 0</div>
+                </div>
+                <!-- 15 -->
+                <div class="grid grid-cols-3 gap-1.5 border-b py-0.5">
+                    <div>15. Total Tax Payable</div>
+                    <div class="text-center text-blue-700 font-bold" id="f16_tax_old">₹ 0</div>
+                    <div class="text-center text-emerald-700 font-bold" id="f16_tax_new">₹ 0</div>
+                </div>
+                <!-- 16 -->
+                <div class="grid grid-cols-3 gap-1.5 border-b py-0.5">
+                    <div>16. Tax Rebate u/s 87A (Old: 12.5k up to 5L | New: 60k up to 12L)</div>
+                    <div class="text-center font-bold" id="f16_rebate_old">₹ 0</div>
+                    <div class="text-center font-bold" id="f16_rebate_new">₹ 0</div>
+                </div>
+                <!-- 17 -->
+                <div class="grid grid-cols-3 gap-1.5 border-b py-0.5 font-bold bg-sky-50">
+                    <div>17. Marginal Relief (Auto Calculated)</div>
+                    <div class="text-center text-blue-800" id="f16_mrelief_old">₹ 0</div>
+                    <div class="text-center text-emerald-800" id="f16_mrelief_new">₹ 0</div>
+                </div>
+                <!-- Cess -->
+                <div class="grid grid-cols-3 gap-1.5 border-b py-0.5">
+                    <div>Edn Cess + Health Cess @ 4%</div>
+                    <div class="text-center font-bold" id="f16_cess_old">₹ 0</div>
+                    <div class="text-center font-bold" id="f16_cess_new">₹ 0</div>
+                </div>
+                <!-- Net Tax Payable -->
+                <div class="grid grid-cols-3 gap-1.5 border-b py-0.5 font-bold">
+                    <div>Net Tax Payable</div>
+                    <div class="text-center text-blue-800" id="f16_net_tax_old">₹ 0</div>
+                    <div class="text-center text-emerald-800" id="f16_net_tax_new">₹ 0</div>
+                </div>
+                <!-- Advance Tax Paid -->
+                <div class="grid grid-cols-3 gap-1.5 border-b py-0.5">
+                    <div>Advance / IT Tax Paid (Auto from IT Tax Column)</div>
+                    <div class="text-center font-bold text-slate-800" id="f16_adv_old">₹ 0</div>
+                    <div class="text-center font-bold text-slate-800" id="f16_adv_new">₹ 0</div>
+                </div>
+                <!-- Tax Remaining to be Paid -->
+                <div class="grid grid-cols-3 gap-1.5 py-1 font-bold bg-slate-200 text-[8.5px]">
+                    <div>Tax Remaining to be Paid</div>
+                    <div class="text-center" id="f16_rem_old">₹ 0</div>
+                    <div class="text-center" id="f16_rem_new">₹ 0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Signature Section (Guaranteed on Page 1) -->
+        <div class="grid grid-cols-2 gap-2 mt-2 pt-2 border-t text-[8.5px] font-bold">
+            <div class="text-left">
+                <p>Place: ............................................</p>
+                <p>Date: ............................................</p>
+            </div>
+            <div class="text-right flex flex-col justify-end items-end">
+                <div class="border-t border-slate-600 w-40 pt-1 text-center">Sign of Employee</div>
+            </div>
+        </div>
+
+        <!-- Print Action Buttons (Hidden on Print) -->
+        <div class="mt-2.5 flex justify-between items-center no-print">
+            <button onclick="printAndAutoLogout()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-1.5 px-4 rounded shadow text-xs">
+                Print A4 Portrait (1 Page) / Save PDF
+            </button>
+            <button onclick="calculateAll()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-1.5 px-4 rounded shadow text-xs">
+                Recalculate Totals
+            </button>
+        </div>
+
+        <!-- Digital Board Multi-Color Blinking Footer (Hidden on Print) -->
+        <div class="mt-2.5 pt-1.5 border-t text-center text-[9.5px] font-bold blinking-footer no-print">
+            DESIGNED BY :LAKSHMIKANTH R (Mob:9844444871) COOPERATION :VENKATARAMANAIAH PRESIDENT KSTPA C N HALLI TALUK
+        </div>
+    </div>
+
+    <script>
+        // ==================== PAYMENT, WHATSAPP & PER-USER CODE CONFIG ====================
+        const UPI_ID = "lakshmikanthr2017@oksbi";
+        const WHATSAPP_NO = "919844444871";
+        const ADMIN_SECRET_KEY = "LAKSHMIKANTH_2026";
+        const CODE_MODE = "daily"; // Must match admin-otp.html ("daily" or "fixed")
+
+        let activeMobile = "";
+        let pendingOtp = "";
+        let loggedIn = false;
+        let printedOnce = false;
+
+        function renderAutoQr() {
+            const box = document.getElementById("autoQrBox");
+            if (!box || typeof QRCode === "undefined") return;
+            box.innerHTML = "";
+            new QRCode(box, {
+                text: `upi://pay?pa=${UPI_ID}&pn=Lakshmi%20Kanth&cu=INR`,
+                width: 140,
+                height: 140
+            });
+        }
+
+        function copyUpiId() {
+            const msg = document.getElementById('loginMsg');
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(UPI_ID);
+            }
+            msg.className = "mt-2 text-center font-bold text-emerald-700 text-[11px]";
+            msg.innerText = "UPI ID ಕಾಪಿ ಆಗಿದೆ: " + UPI_ID + " (GPay / PhonePe ನಲ್ಲಿ ₹20 ಪಾವತಿಸಿ)";
+        }
+
+        function computeExpectedUserCode(mobile) {
+            const dayStamp = new Date().toISOString().slice(0, 10);
+            const raw = CODE_MODE === "daily"
+                ? `${mobile}|${ADMIN_SECRET_KEY}|${dayStamp}`
+                : `${mobile}|${ADMIN_SECRET_KEY}|PERMANENT`;
+
+            let hash = 2166136261;
+            for (let i = 0; i < raw.length; i++) {
+                hash ^= raw.charCodeAt(i);
+                hash = Math.imul(hash, 16777619);
+            }
+            const num = (hash >>> 0).toString(36).toUpperCase().padStart(6, "0").slice(-6);
+            return `KRN${num}`;
+        }
+
+        function sendProofOnWhatsApp() {
+            const mob = document.getElementById('loginMobile').value.trim();
+            const text = encodeURIComponent(
+                `Hello Lakshmikanth sir, I paid ₹20 to ${UPI_ID} for FY 2026-27 Tax Calculator. Mobile: ${mob || "N/A"}. UTR/Txn ID: `
+            );
+            window.open(`https://wa.me/${WHATSAPP_NO}?text=${text}`, "_blank");
+        }
+
+        function generateSessionOtp() {
+            const mob = document.getElementById('loginMobile').value.trim();
+            const code = document.getElementById('loginAccessCode').value.trim().toUpperCase();
+            const msg = document.getElementById('loginMsg');
+            msg.className = "mt-2 text-center font-bold text-red-600 text-[11px]";
+
+            if (!/^[6-9]\d{9}$/.test(mob)) {
+                msg.innerText = "ಸರಿಯಾದ 10-ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.";
+                return;
+            }
+            const expectedCode = computeExpectedUserCode(mob);
+            if (!code || code !== expectedCode) {
+                msg.innerText = "ತಪ್ಪಾದ Access Code. ₹20 ಪಾವತಿಸಿ 9844444871 ಗೆ WhatsApp ಮಾಡಿ.";
+                return;
+            }
+
+            activeMobile = mob;
+            pendingOtp = Math.floor(100000 + Math.random() * 900000).toString();
+            document.getElementById('otpCodeText').innerText = pendingOtp;
+            document.getElementById('otpInputField').value = "";
+            document.getElementById('otpPanel').classList.remove('hidden');
+            msg.innerText = "";
+        }
+
+        function completeLogin() {
+            const enteredOtp = document.getElementById('otpInputField').value.trim();
+            const msg = document.getElementById('loginMsg');
+            msg.className = "mt-2 text-center font-bold text-red-600 text-[11px]";
+
+            if (!pendingOtp || enteredOtp !== pendingOtp) {
+                msg.innerText = "OTP ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ. ಮೇಲೆ ಕಾಣಿಸುವ 6-ಅಂಕಿಯ OTP ನಮೂದಿಸಿ.";
+                return;
+            }
+
+            pendingOtp = "";
+            loggedIn = true;
+            printedOnce = false;
+            msg.innerText = "";
+            document.getElementById('paymentLoginOverlay').classList.add('hidden');
+            applyLockedIdentityForMobile();
+        }
+
+        function getIdentityStore() {
+            return JSON.parse(localStorage.getItem("kgid_name_lock_v1") || "{}");
+        }
+
+        function applyLockedIdentityForMobile() {
+            const store = getIdentityStore();
+            const nameEl = document.getElementById('empName');
+            const kgidEl = document.getElementById('kgidNo');
+
+            if (activeMobile && store[activeMobile]) {
+                nameEl.value = store[activeMobile].name || "";
+                kgidEl.value = store[activeMobile].kgid || "";
+                if (store[activeMobile].name) {
+                    nameEl.readOnly = true;
+                    nameEl.classList.add('bg-slate-200');
+                }
+                if (store[activeMobile].kgid) {
+                    kgidEl.readOnly = true;
+                    kgidEl.classList.add('bg-slate-200');
+                }
+            } else {
+                nameEl.readOnly = false;
+                kgidEl.readOnly = false;
+                nameEl.classList.remove('bg-slate-200');
+                kgidEl.classList.remove('bg-slate-200');
+            }
+        }
+
+        function lockIdentityIfNeeded() {
+            if (!activeMobile) return;
+            const store = getIdentityStore();
+            const nameEl = document.getElementById('empName');
+            const kgidEl = document.getElementById('kgidNo');
+            const currentName = nameEl.value.trim();
+            const currentKgid = kgidEl.value.trim();
+
+            if (!store[activeMobile]) {
+                store[activeMobile] = { name: "", kgid: "" };
+            }
+
+            if (store[activeMobile].name && currentName !== store[activeMobile].name) {
+                alert("Name is locked to your registered profile (" + store[activeMobile].name + ").");
+                nameEl.value = store[activeMobile].name;
+            } else if (!store[activeMobile].name && currentName) {
+                store[activeMobile].name = currentName;
+                nameEl.readOnly = true;
+                nameEl.classList.add('bg-slate-200');
+            }
+
+            if (store[activeMobile].kgid && currentKgid !== store[activeMobile].kgid) {
+                alert("KGID No is locked to your registered profile (" + store[activeMobile].kgid + ").");
+                kgidEl.value = store[activeMobile].kgid;
+            } else if (!store[activeMobile].kgid && currentKgid) {
+                store[activeMobile].kgid = currentKgid;
+                kgidEl.readOnly = true;
+                kgidEl.classList.add('bg-slate-200');
+            }
+
+            localStorage.setItem("kgid_name_lock_v1", JSON.stringify(store));
+        }
+
+        function printAndAutoLogout() {
+            if (!loggedIn) return;
+            lockIdentityIfNeeded();
+            printedOnce = true;
+            window.print();
+        }
+
+        window.onbeforeprint = function() {
+            if (loggedIn) {
+                lockIdentityIfNeeded();
+                printedOnce = true;
+            }
+        };
+
+        window.onafterprint = function() {
+            if (loggedIn && printedOnce) {
+                setTimeout(() => {
+                    loggedIn = false;
+                    printedOnce = false;
+                    pendingOtp = "";
+                    document.getElementById('loginAccessCode').value = "";
+                    document.getElementById('otpInputField').value = "";
+                    document.getElementById('otpPanel').classList.add('hidden');
+                    document.getElementById('loginMsg').className = "mt-2 text-center font-bold text-red-600 text-[11px]";
+                    document.getElementById('loginMsg').innerText = "Print/PDF ನಂತರ ಲಾಗ್ ಔಟ್ ಆಗಿದೆ. ಮತ್ತೆ ತೆರೆಯಲು Access Code & OTP ಹಾಕಿ.";
+                    document.getElementById('paymentLoginOverlay').classList.remove('hidden');
+                }, 400);
+            }
+        };
+
+        // ==================== CALCULATOR LOGIC (GIS & PT UNFROZEN) ====================
+        const periods = ["Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "El"];
+        const da15Months = ["Mar", "Apr", "May", "Jun"];
+
+        function initTable() {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = "";
+            periods.forEach((p) => {
+                let defaultPT = (p !== 'El') ? 200 : 0;
+                let defaultGIS = (p !== 'El') ? 480 : 0;
+                let row = `
+                    <tr class="hover:bg-slate-50" data-period="${p}">
+                        <td class="border p-1.5 font-bold bg-slate-100">${p}</td>
+                        <td class="border p-1.5"><input type="number" class="pay font-bold" value="0" oninput="calculateAll()"></td>
+                        <td class="border p-1.5"><input type="number" class="da font-bold" value="0" readonly class="bg-slate-100 font-bold"></td>
+                        <td class="border p-1.5"><input type="number" class="hra font-bold" value="0" readonly class="bg-slate-100 font-bold"></td>
+                        <td class="border p-1.5"><input type="number" class="ppsfn font-bold" value="0" oninput="calculateAll()"></td>
+                        <td class="border p-1.5"><input type="number" class="others font-bold" value="0" oninput="calculateAll()"></td>
+                        <td class="border p-1.5 font-bold bg-blue-50"><input type="number" class="total_sal font-bold" value="0" readonly></td>
+                        <td class="border p-1.5"><input type="number" class="it_tax font-bold" value="0" oninput="calculateAll()"></td>
+                        <td class="border p-1.5"><input type="number" class="gis font-bold" value="${defaultGIS}" oninput="calculateAll()"></td>
+                        <td class="border p-1.5"><input type="number" class="pt font-bold" value="${defaultPT}" oninput="calculateAll()"></td>
+                        <td class="border p-1.5"><input type="number" class="lic font-bold" value="0" oninput="calculateAll()"></td>
+                        <td class="border p-1.5"><input type="number" class="kgid font-bold" value="0" oninput="calculateAll()"></td>
+                        <td class="border p-1.5"><input type="number" class="gpf font-bold" value="0" oninput="calculateAll()"></td>
+                        <td class="border p-1.5"><input type="number" class="kass font-bold" value="0" oninput="calculateAll()"></td>
+                        <td class="border p-1.5"><input type="number" class="nps font-bold" value="0" oninput="calculateAll()"></td>
+                        <td class="border p-1.5"><input type="number" class="gpf_loan font-bold" value="0" oninput="calculateAll()"></td>
+                        <td class="border p-1.5"><input type="number" class="kgid_loan font-bold" value="0" oninput="calculateAll()"></td>
+                        <td class="border p-1.5"><input type="number" class="fa font-bold" value="0" oninput="calculateAll()"></td>
+                        <td class="border p-1.5"><input type="number" class="local_rec font-bold" value="0" oninput="calculateAll()"></td>
+                        <td class="border p-1.5 font-bold bg-red-50"><input type="number" class="total_ded font-bold" value="0" readonly></td>
+                        <td class="border p-1.5 font-bold bg-emerald-50"><input type="number" class="net_sal font-bold" value="0" readonly></td>
+                    </tr>
+                `;
+                tbody.insertAdjacentHTML('beforeend', row);
+            });
+            calculateAll();
+        }
+
+        function applyQuickEntry() {
+            const selectedMonth = document.getElementById('entryMonth').value;
+            const column = document.getElementById('entryColumn').value;
+            const amount = parseFloat(document.getElementById('entryAmount').value) || 0;
+
+            if (column === 'fa') {
+                distributeFa(selectedMonth, amount);
+                return;
+            }
+
+            if (column === 'it_tax') {
+                const rows = document.querySelectorAll('#tableBody tr');
+                rows.forEach(r => {
+                    if (r.getAttribute('data-period') === selectedMonth) {
+                        r.querySelector('.it_tax').value = amount;
+                    }
+                });
+                calculateAll();
+                document.getElementById('entryAmount').value = '';
+                return;
+            }
+
+            const rows = document.querySelectorAll('#tableBody tr');
+            let startUpdating = false;
+
+            rows.forEach(r => {
+                const p = r.getAttribute('data-period');
+                if (p === selectedMonth) {
+                    startUpdating = true;
+                }
+                if (startUpdating && p !== 'El') {
+                    r.querySelector(`.${column}`).value = amount;
+                }
+            });
+
+            calculateAll();
+            document.getElementById('entryAmount').value = '';
+        }
+
+        function clearAllData() {
+            if (confirm("Are you sure you want to clear all salary and deduction entries?")) {
+                const rows = document.querySelectorAll('#tableBody tr');
+                rows.forEach(r => {
+                    const p = r.getAttribute('data-period');
+                    r.querySelector('.pay').value = 0;
+                    r.querySelector('.ppsfn').value = 0;
+                    r.querySelector('.others').value = 0;
+                    r.querySelector('.it_tax').value = 0;
+                    r.querySelector('.gis').value = (p !== 'El') ? 480 : 0;
+                    r.querySelector('.pt').value = (p !== 'El') ? 200 : 0;
+                    r.querySelector('.lic').value = 0;
+                    r.querySelector('.kgid').value = 0;
+                    r.querySelector('.gpf').value = 0;
+                    r.querySelector('.kass').value = 0;
+                    r.querySelector('.nps').value = 0;
+                    r.querySelector('.gpf_loan').value = 0;
+                    r.querySelector('.kgid_loan').value = 0;
+                    r.querySelector('.fa').value = 0;
+                    r.querySelector('.local_rec').value = 0;
+                });
+                if (!document.getElementById('empName').readOnly) document.getElementById('empName').value = '';
+                document.getElementById('designation').value = '';
+                if (!document.getElementById('kgidNo').readOnly) document.getElementById('kgidNo').value = '';
+                document.getElementById('panNo').value = '';
+                document.getElementById('schoolName').value = '';
+                document.getElementById('hraSlab').value = '0.075';
+                document.getElementById('f16_other_old').value = 0;
+                document.getElementById('f16_other_new').value = 0;
+                document.getElementById('f16_hp_interest').value = 0;
+                document.getElementById('f16_edu_loan').value = 0;
+                document.getElementById('f16_donation').value = 0;
+                document.getElementById('f16_health_ins').value = 0;
+                calculateAll();
+            }
+        }
+
+        function distributeFa(startMonth, totalOrMonthlyAmount) {
+            const monthsOrder = ["Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb"];
+            const startIndex = monthsOrder.indexOf(startMonth);
+            if (startIndex === -1) return;
+
+            const rows = document.querySelectorAll('#tableBody tr');
+            rows.forEach(r => {
+                const faInput = r.querySelector('.fa');
+                if (faInput) faInput.value = 0;
+            });
+
+            let remainingMonthsCount = (12 - startIndex);
+            let monthlyInstallment = totalOrMonthlyAmount > 5000 ? Math.round(totalOrMonthlyAmount / remainingMonthsCount) : totalOrMonthlyAmount;
+
+            for (let i = 0; i < remainingMonthsCount; i++) {
+                let targetMonthIndex = (startIndex + i) % 12;
+                let mName = monthsOrder[targetMonthIndex];
+                
+                rows.forEach(r => {
+                    if (r.getAttribute('data-period') === mName) {
+                        r.querySelector('.fa').value = monthlyInstallment;
+                    }
+                });
+            }
+            calculateAll();
+            document.getElementById('entryAmount').value = '';
+        }
+
+        function calculateAll() {
+            const rows = document.querySelectorAll('#tableBody tr');
+            const hraRate = parseFloat(document.getElementById('hraSlab').value) || 0.075;
+            
+            let t_pay = 0, t_da = 0, t_hra = 0, t_ppsfn = 0, t_others = 0, t_total = 0;
+            let t_it = 0, t_gis = 0, t_pt = 0, t_lic = 0, t_kgid = 0, t_gpf = 0, t_kass = 0, t_nps = 0;
+            let t_gpf_l = 0, t_kgid_l = 0, t_fa = 0, t_local = 0, t_ded = 0, t_net = 0;
+
+            let sum80c = 0;
+
+            rows.forEach(row => {
+                const period = row.getAttribute('data-period');
+                const pay = parseFloat(row.querySelector('.pay').value) || 0;
+                const ppsfn = parseFloat(row.querySelector('.ppsfn').value) || 0;
+                const others = parseFloat(row.querySelector('.others').value) || 0;
+
+                let daRate = da15Months.includes(period) ? 0.1575 : 0.18;
+                const da = Math.round(pay * daRate);
+                row.querySelector('.da').value = da;
+
+                const hra = Math.round(pay * hraRate);
+                row.querySelector('.hra').value = hra;
+
+                const gis = parseFloat(row.querySelector('.gis').value) || 0;
+                const kass = parseFloat(row.querySelector('.kass').value) || 0;
+
+                const ptInput = row.querySelector('.pt');
+                if (ppsfn > 0) {
+                    ptInput.value = 0;
+                } else if (ptInput.value == 0 && period !== 'El' && ppsfn === 0) {
+                    ptInput.value = 200;
+                }
+                const pt = parseFloat(ptInput.value) || 0;
+
+                const it_tax = parseFloat(row.querySelector('.it_tax').value) || 0;
+                const lic = parseFloat(row.querySelector('.lic').value) || 0;
+                const kgid = parseFloat(row.querySelector('.kgid').value) || 0;
+                const gpf = parseFloat(row.querySelector('.gpf').value) || 0;
+                const nps = parseFloat(row.querySelector('.nps').value) || 0;
+                const gpf_loan = parseFloat(row.querySelector('.gpf_loan').value) || 0;
+                const kgid_loan = parseFloat(row.querySelector('.kgid_loan').value) || 0;
+                const fa = parseFloat(row.querySelector('.fa').value) || 0;
+                const local_rec = parseFloat(row.querySelector('.local_rec').value) || 0;
+
+                const totalSal = pay + da + hra + ppsfn + others;
+                const totalDed = it_tax + gis + pt + lic + kgid + gpf + kass + nps + gpf_loan + kgid_loan + fa + local_rec;
+                const netSal = totalSal - totalDed;
+
+                row.querySelector('.total_sal').value = totalSal;
+                row.querySelector('.total_ded').value = totalDed;
+                row.querySelector('.net_sal').value = netSal;
+
+                t_pay += pay; t_da += da; t_hra += hra; t_ppsfn += ppsfn; t_others += others; t_total += totalSal;
+                t_it += it_tax; t_gis += gis; t_pt += pt; t_lic += lic; t_kgid += kgid; t_gpf += gpf;
+                t_kass += kass; t_nps += nps; t_gpf_l += gpf_loan; t_kgid_l += kgid_loan; t_fa += fa;
+                t_local += local_rec; t_ded += totalDed; t_net += netSal;
+
+                if (period !== 'El') {
+                    sum80c += ppsfn + gis + lic + kgid + gpf + nps;
+                }
+            });
+
+            document.getElementById('tot_pay').value = t_pay;
+            document.getElementById('tot_da').value = t_da;
+            document.getElementById('tot_hra').value = t_hra;
+            document.getElementById('tot_ppsfn').value = t_ppsfn;
+            document.getElementById('tot_others').value = t_others;
+            document.getElementById('tot_total').value = t_total;
+            document.getElementById('tot_it').value = t_it;
+            document.getElementById('tot_gis').value = t_gis;
+            document.getElementById('tot_pt').value = t_pt;
+            document.getElementById('tot_lic').value = t_lic;
+            document.getElementById('tot_kgid').value = t_kgid;
+            document.getElementById('tot_gpf').value = t_gpf;
+            document.getElementById('tot_kass').value = t_kass;
+            document.getElementById('tot_nps').value = t_nps;
+            document.getElementById('tot_gpf_loan').value = t_gpf_l;
+            document.getElementById('tot_kgid_loan').value = t_kgid_l;
+            document.getElementById('tot_fa').value = t_fa;
+            document.getElementById('tot_local').value = t_local;
+            document.getElementById('tot_ded').value = t_ded;
+            document.getElementById('tot_net').value = t_net;
+
+            renderForm16(t_total, sum80c, t_pt, t_hra, t_it);
+        }
+
+        function calculateTaxSlabs(taxable, regime) {
+            let tax = 0;
+            if (regime === 'old') {
+                if (taxable > 250000 && taxable <= 500000) tax += (taxable - 250000) * 0.05;
+                if (taxable > 500000 && taxable <= 1000000) tax += 12500 + (taxable - 500000) * 0.20;
+                if (taxable > 1000000) tax += 112500 + (taxable - 1000000) * 0.30;
+            } else {
+                if (taxable > 400000 && taxable <= 800000) tax += (taxable - 400000) * 0.05;
+                else if (taxable > 800000 && taxable <= 1200000) tax += 20000 + (taxable - 800000) * 0.10;
+                else if (taxable > 1200000 && taxable <= 1600000) tax += 60000 + (taxable - 1200000) * 0.15;
+                else if (taxable > 1600000 && taxable <= 2000000) tax += 120000 + (taxable - 1600000) * 0.20;
+                else if (taxable > 2000000 && taxable <= 2400000) tax += 200000 + (taxable - 2000000) * 0.25;
+                else if (taxable > 2400000) tax += 300000 + (taxable - 2400000) * 0.30;
+            }
+            return Math.max(0, tax);
+        }
+
+        function getAutomaticMarginalRelief(taxableIncome, regime) {
+            let threshold = (regime === 'old') ? 500000 : 1200000;
+            if (taxableIncome <= threshold) return 0;
+
+            let taxAtThreshold = calculateTaxSlabs(threshold, regime);
+            let rebateAtThreshold = (regime === 'old') ? Math.min(taxAtThreshold, 12500) : Math.min(taxAtThreshold, 60000);
+            let netTaxAtThreshold = Math.max(0, taxAtThreshold - rebateAtThreshold);
+
+            let rawTax = calculateTaxSlabs(taxableIncome, regime);
+            let rebate = (regime === 'old' && taxableIncome <= 500000) ? Math.min(rawTax, 12500) : (regime === 'new' && taxableIncome <= 1200000) ? Math.min(rawTax, 60000) : 0;
+            let taxAfterRebate = Math.max(0, rawTax - rebate);
+
+            let excessIncome = taxableIncome - threshold;
+            let excessTax = taxAfterRebate - netTaxAtThreshold;
+
+            if (excessTax > excessIncome) {
+                return excessTax - excessIncome;
+            }
+            return 0;
+        }
+
+        function renderForm16(grossSalary, sum80c, pt, totalHra, totalItTax) {
+            const otherOld = parseFloat(document.getElementById('f16_other_old').value) || 0;
+            const otherNew = parseFloat(document.getElementById('f16_other_new').value) || 0;
+            
+            document.getElementById('f16_hra_ded').innerText = '₹ ' + totalHra;
+
+            const hpInterest = Math.min(200000, parseFloat(document.getElementById('f16_hp_interest').value) || 0);
+            const disabilitySelect = document.getElementById('f16_disability_select').value;
+            const disability = (disabilitySelect === 'yes') ? 75000 : 0;
+
+            const eduLoan = parseFloat(document.getElementById('f16_edu_loan').value) || 0;
+            const donation = parseFloat(document.getElementById('f16_donation').value) || 0;
+            const healthIns = parseFloat(document.getElementById('f16_health_ins').value) || 0;
+
+            const totalGrossOld = grossSalary + otherOld;
+            const totalGrossNew = grossSalary + otherNew;
+
+            document.getElementById('f16_gross_old').innerText = '₹ ' + totalGrossOld;
+            document.getElementById('f16_gross_new').innerText = '₹ ' + totalGrossNew;
+
+            const stdDedOld = 50000;
+            const stdDedNew = 75000;
+
+            document.getElementById('f16_pt_old').innerText = '₹ ' + pt;
+
+            const chargeableOld = Math.max(0, totalGrossOld - stdDedOld - totalHra - pt - hpInterest);
+            const chargeableNew = Math.max(0, totalGrossNew - stdDedNew);
+
+            document.getElementById('f16_chargeable_old').innerText = '₹ ' + chargeableOld;
+            document.getElementById('f16_chargeable_new').innerText = '₹ ' + chargeableNew;
+
+            const capped80c = Math.min(150000, sum80c);
+            document.getElementById('f16_80c').innerText = '₹ ' + capped80c;
+
+            const taxableOld = Math.max(0, chargeableOld - disability - eduLoan - donation - capped80c - healthIns);
+            const taxableNew = Math.max(0, chargeableNew);
+
+            document.getElementById('f16_taxable_old').innerText = '₹ ' + taxableOld;
+            document.getElementById('f16_taxable_new').innerText = '₹ ' + taxableNew;
+
+            let taxOld = calculateTaxSlabs(taxableOld, 'old');
+            let taxNew = calculateTaxSlabs(taxableNew, 'new');
+
+            document.getElementById('f16_tax_old').innerText = '₹ ' + Math.round(taxOld);
+            document.getElementById('f16_tax_new').innerText = '₹ ' + Math.round(taxNew);
+
+            let rebateOld = (taxableOld <= 500000) ? Math.min(taxOld, 12500) : 0;
+            let rebateNew = (taxableNew <= 1200000) ? Math.min(taxNew, 60000) : 0;
+
+            document.getElementById('f16_rebate_old').innerText = '₹ ' + rebateOld;
+            document.getElementById('f16_rebate_new').innerText = '₹ ' + rebateNew;
+
+            taxOld = Math.max(0, taxOld - rebateOld);
+            taxNew = Math.max(0, taxNew - rebateNew);
+
+            const marginalReliefOld = Math.round(getAutomaticMarginalRelief(taxableOld, 'old'));
+            const marginalReliefNew = Math.round(getAutomaticMarginalRelief(taxableNew, 'new'));
+
+            document.getElementById('f16_mrelief_old').innerText = '₹ ' + marginalReliefOld;
+            document.getElementById('f16_mrelief_new').innerText = '₹ ' + marginalReliefNew;
+
+            taxOld = Math.max(0, taxOld - marginalReliefOld);
+            taxNew = Math.max(0, taxNew - marginalReliefNew);
+
+            const cessOld = Math.round(taxOld * 0.04);
+            const cessNew = Math.round(taxNew * 0.04);
+
+            document.getElementById('f16_cess_old').innerText = '₹ ' + cessOld;
+            document.getElementById('f16_cess_new').innerText = '₹ ' + cessNew;
+
+            const netTaxOld = Math.round(taxOld + cessOld);
+            const netTaxNew = Math.round(taxNew + cessNew);
+
+            document.getElementById('f16_net_tax_old').innerText = '₹ ' + netTaxOld;
+            document.getElementById('f16_net_tax_new').innerText = '₹ ' + netTaxNew;
+
+            document.getElementById('f16_adv_old').innerText = '₹ ' + totalItTax;
+            document.getElementById('f16_adv_new').innerText = '₹ ' + totalItTax;
+
+            const remOld = netTaxOld - totalItTax;
+            const remNew = netTaxNew - totalItTax;
+
+            const remOldEl = document.getElementById('f16_rem_old');
+            const remNewEl = document.getElementById('f16_rem_new');
+
+            remOldEl.innerText = '₹ ' + remOld;
+            remOldEl.className = `text-center font-bold ${remOld > 0 ? 'text-red-600' : 'text-green-600'}`;
+
+            remNewEl.innerText = '₹ ' + remNew;
+            remNewEl.className = `text-center font-bold ${remNew > 0 ? 'text-red-600' : 'text-green-600'}`;
+        }
+
+        window.onload = function() {
+            renderAutoQr();
+            initTable();
+        };
+    </script>
+</body>
+</html>
